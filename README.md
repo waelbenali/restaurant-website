@@ -1,138 +1,123 @@
-RESTAURANT WEBSITE MANAGEMENT SYSTEM
-===================================
+# Restaurant Website Management System
 
-STUDENT INFORMATION
--------------------
-Name           : WAEL BENALI
-Student Number : 22040102050
-Course         : Web Applications Development (FEE421)
-Instructor     : Prof. Osman Şirvan
-Academic Year  : 2025–2026
+A full-stack restaurant web application built with PHP and MySQL, featuring customer-facing pages and a secure admin panel.
 
+---
 
-PROJECT DESCRIPTION
--------------------
-This project is a Restaurant Website Management System developed for the
-Web Applications Development course. The website allows customers to view
-the restaurant menu, make online reservations, and contact the restaurant.
+## Features
 
-An admin panel is included to manage reservations and customer messages
-securely.
-
-
-TECHNOLOGIES USED
------------------
-Frontend:
-- HTML5
-- CSS3
-
-Backend:
-- PHP
-
-Database:
-- MySQL
-
-Development Environment:
-- XAMPP (Apache, PHP, MySQL)
-
-
-PROJECT FEATURES
-----------------
-User Features:
+**Customer Side**
 - Home page with background video
-- Menu page with food images and prices
-- Online reservation system
-- Contact form for customer communication
+- Menu page displaying food items with images and prices
+- Online table reservation system
+- Contact form for customer messages
 
-Admin Features:
-- Secure admin login
+**Admin Panel**
+- Secure login with hashed passwords
 - View and manage reservations
-- View customer contact messages
-- Logout functionality
+- Read customer contact messages
+- Protected pages (session-based auth)
 
+---
 
-PROJECT STRUCTURE
------------------
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | HTML5, CSS3 |
+| Backend | PHP |
+| Database | MySQL |
+| Dev Environment | XAMPP (Apache + PHP + MySQL) |
+
+---
+
+## Project Structure
+
+```
 restaurant-website/
-|
-|-- admin/
-|   |-- login.php
-|   |-- dashboard.php
-|   |-- logout.php
-|   |-- update-status.php
-|
-|-- assets/
-|   |-- css/
-|   |   |-- style.css
-|   |
-|   |-- images/
-|   |   |-- pizza.jpg
-|   |   |-- pasta.jpg
-|   |   |-- burger.jpg
-|   |   |-- dessert.jpg
-|   |
-|   |-- media/
-|       |-- hero.mp4
-|
-|-- index.php
-|-- menu.php
-|-- reservation.php
-|-- contact.php
-|-- db_config.php
-|-- README.txt
+├── index.php              # Home page
+├── menu.php               # Menu display
+├── reservation.php        # Reservation form
+├── submit-reservation.php # Reservation handler
+├── submit-contact.php     # Contact form handler
+├── submit-form.php        # General form handler
+├── login.php              # Admin login
+├── dashboard.php          # Admin dashboard
+├── logout.php             # Admin logout
+├── db_config.php          # Database connection
+├── database.sql           # Database schema + seed data
+├── style.css              # Stylesheet
+├── script.js              # JavaScript
+├── pizza.jpg              # Menu images
+├── pasta.jpg
+├── burger.jpg
+├── dessert.jpg
+└── hero.mp4               # Home page background video
+```
 
+---
 
-## Database Setup
+## Setup & Installation
 
-1. Open phpMyAdmin
-2. Create a database named `restaurant`
-3. Click the `restaurant` database
-4. Go to the Import tab
-5. Import the file `database.sql`
-6. Click Go
+### Prerequisites
+- [XAMPP](https://www.apachefriends.org/) (or any Apache + PHP + MySQL stack)
 
-The database tables and default admin user will be created automatically.
+### Steps
 
-ADMIN LOGIN
------------
-Admin Login URL:
-http://localhost/restaurant-website/admin/login.php
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/waelbenali/restaurant-website.git
+   ```
 
-Default Admin Credentials:
-Username : admin
-Password : admin123
+2. **Copy to XAMPP's web root**
+   ```
+   C:\xampp\htdocs\restaurant-website\
+   ```
 
-(Note: Password is stored securely using hashing.)
+3. **Start XAMPP** — enable Apache and MySQL.
 
+4. **Set up the database**
+   - Open [phpMyAdmin](http://localhost/phpmyadmin)
+   - Create a new database named `restaurant`
+   - Select the database, go to the **Import** tab
+   - Import `database.sql` and click **Go**
 
-HOW TO RUN THE PROJECT
----------------------
-1. Install XAMPP.
-2. Start Apache and MySQL.
-3. Copy the project folder to:
-   C:\xampp\htdocs\
-4. Create the database using phpMyAdmin.
-5. Open a browser and go to:
+5. **Configure the database connection**
+   - Edit `db_config.php` with your MySQL credentials if needed
+
+6. **Open in browser**
+   ```
    http://localhost/restaurant-website/index.php
+   ```
 
+---
 
-TESTING
--------
-- Test menu display
-- Test reservation submission
-- Test contact form submission
-- Test admin login and logout
-- Test admin access protection
+## Admin Access
 
+| Field | Value |
+|-------|-------|
+| URL | `http://localhost/restaurant-website/login.php` |
+| Username | `admin` |
+| Password | `admin123` |
 
-SECURITY
---------
-- Password hashing
-- Session-based authentication
-- Protected admin pages
-- Prepared SQL statements
+> Passwords are stored using PHP's `password_hash()` (bcrypt).
 
+---
 
-PROJECT STATUS
---------------
-Status: COMPLETED
+## Security
+
+- Prepared SQL statements (prevents SQL injection)
+- `password_hash()` / `password_verify()` for credential storage
+- Session-based authentication for admin pages
+- `htmlspecialchars()` output escaping
+
+---
+
+## Course Information
+
+| Field | Detail |
+|-------|--------|
+| Course | Web Applications Development (FEE421) |
+| Instructor | Prof. Osman Şirvan |
+| Academic Year | 2025–2026 |
+| Status | Completed |

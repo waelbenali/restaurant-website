@@ -1,0 +1,19 @@
+# Database credentials - copy db_config.php.example and fill in your own values
+# db_config.php
+
+# XAMPP / server logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# PHP environment
+.env
+vendor/
